@@ -1,0 +1,227 @@
+/* ─── Base card ─────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  aspect-ratio: 3 / 4;
+  background: #1a1a1a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+/* Permanent bottom gradient for name/title legibility */
+.gradient {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0 1rem 1rem;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Generic overlay element (invisible by default) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+
+/* ─── Variant 1: Lift ───────────────────────────────────────────── */
+/* Card elevates with deepened shadow; photo subtly scales. */
+.lift {
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.lift:hover .photo {
+  transform: scale(1.04);
+}
+
+
+/* ─── Variant 2: Overlay Slide Up ──────────────────────────────── */
+/* A semi-transparent panel slides up from the bottom on hover. */
+.slideUp .overlay {
+  background: linear-gradient(to top, rgba(10, 30, 60, 0.9) 60%, transparent 100%);
+  transform: translateY(40%);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity 0.45s ease;
+}
+.slideUp:hover .overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+.slideUp .info {
+  padding-bottom: 1.5rem;
+}
+.slideUp:hover .photo {
+  transform: scale(1.04);
+}
+
+
+/* ─── Variant 3: Zoom In ────────────────────────────────────────── */
+/* Photo zooms in; gradient deepens to maintain readability. */
+.zoomIn:hover .photo {
+  transform: scale(1.12);
+}
+.zoomIn:hover .gradient {
+  opacity: 1.4; /* clamps to 1 but signals intent */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+}
+
+
+/* ─── Variant 4: Color Wash ─────────────────────────────────────── */
+/* Brand-color overlay fades in; name/title stay visible. */
+.colorWash .overlay {
+  background: rgba(14, 52, 100, 0.72);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.colorWash:hover .overlay {
+  opacity: 1;
+}
+.colorWash:hover .photo {
+  filter: saturate(0.4);
+}
+.colorWash .gradient {
+  z-index: 2;
+}
+.colorWash .info {
+  z-index: 3;
+}
+
+
+/* ─── Variant 5: Border Frame ───────────────────────────────────── */
+/* An inset border animates in from the corners on hover. */
+.borderFrame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 0px solid rgba(255, 255, 255, 0.85);
+  border-radius: inherit;
+  transition: border-width 0.35s ease, inset 0.35s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+.borderFrame:hover::after {
+  inset: 10px;
+  border-width: 2px;
+}
+.borderFrame:hover .photo {
+  transform: scale(1.05);
+}
+
+
+/* ─── Variant 6: Blur Focus ─────────────────────────────────────── */
+/* Photo blurs on hover; name/title scale up for emphasis. */
+.blurFocus:hover .photo {
+  filter: blur(3px) brightness(0.65);
+}
+.blurFocus .info {
+  transform: translateY(0);
+  transition: transform 0.4s ease, font-size 0.4s ease;
+}
+.blurFocus:hover .info {
+  transform: translateY(-12px);
+}
+.blurFocus:hover .name {
+  font-size: 1.2rem;
+}
+.blurFocus:hover .gradient {
+  height: 65%;
+}
+
+
+/* ─── Variant 7: Slide Info Panel ───────────────────────────────── */
+/* Info slides in from the left on hover. */
+.slideInfo .info {
+  transform: translateX(-110%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+  padding-bottom: 1.25rem;
+}
+.slideInfo:hover .info {
+  transform: translateX(0);
+  opacity: 1;
+}
+.slideInfo:hover .photo {
+  transform: scale(1.06);
+}
+.slideInfo:hover .gradient {
+  height: 52%;
+}
+
+
+/* ─── Variant 8: Vignette Deepen ────────────────────────────────── */
+/* Radial vignette closes in on hover for a dramatic studio feel. */
+.vignette .overlay {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+  opacity: 1;
+  transition: background 0.5s ease;
+}
+.vignette:hover .overlay {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+.vignette:hover .photo {
+  filter: brightness(1.08) contrast(1.06);
+  transform: scale(1.03);
+}
